@@ -138,8 +138,7 @@ class Response:
         for part in self.first_parts:
             if part.function_call:
                 return True
-        else:
-            return False
+        return False
 
     @cached_property
     def thought_signature_part(self) -> types.Part:
@@ -211,8 +210,7 @@ def get_retry_delay(response_json: dict) -> float:
     for err in details:
         if err.get("@type").endswith("RetryInfo"):
             return float(err["retryDelay"].strip("s"))
-    else:
-        return 0
+    return 0
 
 
 async def loop_until_sent(chat, parts: list[types.Part], tg_convo, max_retries: int = 10):
@@ -227,8 +225,7 @@ async def loop_until_sent(chat, parts: list[types.Part], tg_convo, max_retries: 
             await tg_convo.send_message(f"Gemini API returned flood wait of {delay}s sleeping...")
             await asyncio.sleep(delay + 10)
         retries += 1
-    else:
-        raise OverflowError(f"Max number of retries reached: {retries}")
+    raise OverflowError(f"Max number of retries reached: {retries}")
 
 
 async def execute_and_send_function_call(chat, tg_convo, ai_response):
@@ -245,8 +242,7 @@ async def execute_and_send_function_call(chat, tg_convo, ai_response):
         total_function_calls += 1
 
         LOGGER.info(f"{total_function_calls=}")
-    else:
-        raise OverflowError(f"Max number of function calls reached: {total_function_calls}")
+    raise OverflowError(f"Max number of function calls reached: {total_function_calls}")
 
 
 async def export_history(chat: AsyncChat, message: Message, name: str = None, caption: str = None):

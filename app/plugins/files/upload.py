@@ -53,7 +53,7 @@ def file_exists(file: str) -> bool:
     return os.path.isfile(file)
 
 
-def size_over_limit(size: int | float, client: BOT) -> bool:
+def size_over_limit(size: float, client: BOT) -> bool:
     limit = 3999 if client.me.is_premium else 1999
     return size > limit
 

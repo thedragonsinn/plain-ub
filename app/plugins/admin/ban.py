@@ -23,7 +23,7 @@ async def ban_or_unban(bot: BOT, message: Message) -> None:
         action_str = f"{message.cmd.capitalize()}ned"
 
     try:
-        await action(chat_id=message.chat.id, user_id=user.id)  # NOQA
+        await action(chat_id=message.chat.id, user_id=user.id)
         await message.reply(text=f"{action_str}: {user.mention}\nReason: {reason}")
     except Exception as e:
         await message.reply(text=e, del_in=10)

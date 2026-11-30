@@ -14,18 +14,16 @@ FED_DB = CustomDB["FED_LIST"]
 BASIC_FILTER = filters.user([609517172, 2059887769, 1376954911, 885745757]) & ~filters.service
 
 FBAN_REGEX = BASIC_FILTER & filters.regex(
-    r"(New FedBan|"
-    r"starting a federation ban|"
-    r"start a federation ban|"
-    r"FedBan Reason update|"
-    r"FedBan reason updated|"
+    r"(New Fed(?:eration)? ?Ban|"
+    r"start(?:ing)? a fed(?:eration)? ?ban|"
+    r"Fed(?:eration)? ?Ban Reason update[d]?|"
     r"Would you like to update this reason|"
-    r"User Banned from Federation)",
+    r"User Banned (from|in) Fed(?:eration)?)",
     re.IGNORECASE,
 )
 
 
-UNFBAN_REGEX = BASIC_FILTER & filters.regex(r"(New un-FedBan|I'll give|Un-FedBan)", re.IGNORECASE)
+UNFBAN_REGEX = BASIC_FILTER & filters.regex(r"((?:New )?un-FedBan|I'll give)", re.IGNORECASE)
 
 
 @bot.add_cmd(cmd="addf")
@@ -280,7 +278,7 @@ async def _perform_fed_task(
             async with bot.Convo(client=bot, chat_id=chat_id, timeout=8, filters=task_filter) as convo:
                 await convo.send_message(text=command, disable_preview=True)
 
-                coroutines = (convo.get_response() for _ in range(0, fed.get("total_bots", 1)))
+                coroutines = (convo.get_response() for _ in range(fed.get("total_bots", 1)))
 
                 bot_responses: tuple[Message | None] = await asyncio.gather(*coroutines, return_exceptions=True)
 
